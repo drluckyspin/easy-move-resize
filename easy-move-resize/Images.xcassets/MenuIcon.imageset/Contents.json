@@ -1,18 +1,26 @@
 {
-  "images" : [
+  "images": [
     {
-      "filename" : "menu_icon.png",
-      "idiom" : "mac",
-      "scale" : "1x"
+      "filename": "MenuIcon.png",
+      "idiom": "universal",
+      "scale": "1x"
     },
     {
-      "filename" : "menu_icon@2x.png",
-      "idiom" : "mac",
-      "scale" : "2x"
+      "filename": "MenuIcon@2x.png",
+      "idiom": "universal",
+      "scale": "2x"
+    },
+    {
+      "filename": "MenuIcon@3x.png",
+      "idiom": "universal",
+      "scale": "3x"
     }
   ],
-  "info" : {
-    "version" : 1,
-    "author" : "xcode"
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "template-rendering-intent": "template"
   }
 }

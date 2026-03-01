@@ -98,7 +98,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.menu = statusMenu
         if let button = statusItem.button {
             button.image = NSImage(named: "MenuIcon")
-            button.alternateImage = NSImage(named: "MenuIconHighlight")
         }
         statusMenu.autoenablesItems = false
         statusMenu.item(at: 0)?.isEnabled = false
