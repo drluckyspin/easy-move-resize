@@ -3,10 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0589455C2F54B0C300BCCC44 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0589455B2F54B0C300BCCC44 /* OnboardingView.swift */; };
+		0589455E2F54B0CD00BCCC44 /* OnboardingWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0589455D2F54B0CD00BCCC44 /* OnboardingWindowController.swift */; };
 		6ED47B65183BF3E800859244 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6ED47B64183BF3E800859244 /* Cocoa.framework */; };
 		6ED47B6F183BF3E800859244 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6ED47B6D183BF3E800859244 /* InfoPlist.strings */; };
 		6ED47B7B183BF3E800859244 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6ED47B79183BF3E800859244 /* MainMenu.xib */; };
@@ -34,6 +36,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0589455B2F54B0C300BCCC44 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		0589455D2F54B0CD00BCCC44 /* OnboardingWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWindowController.swift; sourceTree = "<group>"; };
 		6E238EE0184504BC00E47948 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/MainMenu.xib; sourceTree = "<group>"; };
 		6ED47B61183BF3E800859244 /* Easy Move+Resize.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Easy Move+Resize.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		6ED47B64183BF3E800859244 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
@@ -117,6 +121,8 @@
 				6ED47B79183BF3E800859244 /* MainMenu.xib */,
 				6ED47B7C183BF3E800859244 /* Images.xcassets */,
 				6ED47B6B183BF3E800859244 /* Supporting Files */,
+				0589455B2F54B0C300BCCC44 /* OnboardingView.swift */,
+				0589455D2F54B0CD00BCCC44 /* OnboardingWindowController.swift */,
 			);
 			path = "easy-move-resize";
 			sourceTree = "<group>";
@@ -251,6 +257,8 @@
 				A1000001000000000000004 /* main.swift in Sources */,
 				A1000001000000000000001 /* AppDelegate.swift in Sources */,
 				A1000001000000000000002 /* MoveResize.swift in Sources */,
+				0589455C2F54B0C300BCCC44 /* OnboardingView.swift in Sources */,
+				0589455E2F54B0CD00BCCC44 /* OnboardingWindowController.swift in Sources */,
 				A1000001000000000000003 /* Preferences.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

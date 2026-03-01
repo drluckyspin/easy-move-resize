@@ -38,29 +38,26 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     private var statusItem: NSStatusItem!
     private var keyModifierFlags: CGEventFlags = []
+    private var onboardingWindowController: OnboardingWindowController?
 
     // MARK: - NSApplicationDelegate
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Prompt for Accessibility permission if not already granted.
         if !AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue(): true] as CFDictionary) {
-            let alert = NSAlert()
-            alert.messageText = "Accessibility Permission Required"
-            alert.informativeText = """
-                Easy Move+Resize needs accessibility access to move and resize windows.
-
-                Please grant access in:
-                System Settings → Privacy & Security → Accessibility
-
-                Then relaunch the app.
-                """
-            alert.addButton(withTitle: "Open System Settings")
-            alert.addButton(withTitle: "Quit")
-            if alert.runModal() == .alertFirstButtonReturn,
-               let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-                NSWorkspace.shared.open(url)
-            }
-            NSApp.terminate(nil)
+            let controller = OnboardingWindowController(
+                onOpenSettings: {
+                    if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+                        NSWorkspace.shared.open(url)
+                    }
+                    NSApp.terminate(nil)
+                },
+                onQuit: {
+                    NSApp.terminate(nil)
+                }
+            )
+            onboardingWindowController = controller
+            controller.showWindow()
             return
         }
 
