@@ -707,7 +707,7 @@
             </items>
             <point key="canvasLocation" x="-156.5" y="474.5"/>
         </menu>
-        <customObject id="494" customClass="EMRAppDelegate">
+        <customObject id="494" customClass="AppDelegate">
             <connections>
                 <outlet property="altMenu" destination="toO-ef-6Sa" id="nQz-2m-M8b"/>
                 <outlet property="cmdMenu" destination="yMO-nW-fjN" id="TRT-4a-jj5"/>
