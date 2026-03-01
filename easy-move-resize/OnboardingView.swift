@@ -3,6 +3,7 @@ import SwiftUI
 struct OnboardingView: View {
     var onOpenSettings: () -> Void
     var onQuit: () -> Void
+    var debugText: String?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -43,7 +44,7 @@ struct OnboardingView: View {
                     number: 3,
                     icon: "checkmark.circle",
                     title: "Enable Access",
-                    description: "Toggle the switch on, then relaunch"
+                    description: "Toggle the switch on, then return here"
                 )
             }
             .padding(.horizontal, 32)
@@ -55,6 +56,16 @@ struct OnboardingView: View {
             .padding(.horizontal, 36)
 
             Spacer()
+
+            // Debug line for troubleshooting accessibility state.
+            // if let debugText {
+            //     Text(debugText)
+            //         .font(.system(size: 10))
+            //         .foregroundStyle(.secondary)
+            //         .multilineTextAlignment(.center)
+            //         .padding(.horizontal, 24)
+            //         .padding(.bottom, 8)
+            // }
 
             // Buttons
             VStack(spacing: 10) {
@@ -75,7 +86,7 @@ struct OnboardingView: View {
             .padding(.horizontal, 36)
             .padding(.bottom, 32)
         }
-        .frame(width: 420, height: 480)
+        .frame(minWidth: 420, minHeight: 480)
     }
 
     private func stepRow(number: Int, icon: String, title: String, description: String) -> some View {
@@ -99,6 +110,7 @@ struct OnboardingView: View {
 #Preview {
     OnboardingView(
         onOpenSettings: {},
-        onQuit: {}
+        onQuit: {},
+        debugText: "AX trusted: false\nBundle: /path/to/app"
     )
 }

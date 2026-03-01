@@ -1,7 +1,8 @@
-PROJECT = easy-move-resize.xcodeproj
-SCHEME  = easy-move-resize
-CONFIG  = Release
-DEST    = platform=macOS
+PROJECT         = easy-move-resize.xcodeproj
+SCHEME          = easy-move-resize
+CONFIG          = Release
+DEST            = platform=macOS
+BUILD_OUTPUT_DIR = $(CURDIR)/build
 
 .PHONY: help build build-debug run test clean open
 
@@ -15,19 +16,20 @@ help:
 	@echo "make open         - Open the Xcode project"
 
 build:
-	xcodebuild -project $(PROJECT) -scheme $(SCHEME) -configuration $(CONFIG) -destination '$(DEST)' build
+	xcodebuild -project $(PROJECT) -scheme $(SCHEME) -configuration $(CONFIG) -destination '$(DEST)' -derivedDataPath "$(BUILD_OUTPUT_DIR)" build
 
 build-debug:
-	xcodebuild -project $(PROJECT) -scheme $(SCHEME) -configuration Debug -destination '$(DEST)' build
+	xcodebuild -project $(PROJECT) -scheme $(SCHEME) -configuration Debug -destination '$(DEST)' -derivedDataPath "$(BUILD_OUTPUT_DIR)" build
 
 run: build
-	open build/$(CONFIG)/easy-move-resize.app
+	open "$(BUILD_OUTPUT_DIR)/Build/Products/$(CONFIG)/Easy Move+Resize.app"
 
 test:
-	xcodebuild test -project $(PROJECT) -scheme $(SCHEME) -configuration Debug -destination '$(DEST)'
+	xcodebuild test -project $(PROJECT) -scheme $(SCHEME) -configuration Debug -destination '$(DEST)' -derivedDataPath "$(BUILD_OUTPUT_DIR)"
 
 clean:
-	xcodebuild -project $(PROJECT) -scheme $(SCHEME) -configuration $(CONFIG) clean
+	xcodebuild -project $(PROJECT) -scheme $(SCHEME) -configuration $(CONFIG) -destination '$(DEST)' -derivedDataPath "$(BUILD_OUTPUT_DIR)" clean
+	rm -rf "$(BUILD_OUTPUT_DIR)"
 
 open:
 	open $(PROJECT)

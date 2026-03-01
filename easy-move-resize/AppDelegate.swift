@@ -39,57 +39,18 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var keyModifierFlags: CGEventFlags = []
     private var onboardingWindowController: OnboardingWindowController?
+    private var accessibilityCheckTimer: Timer?
+    private var didStartMainFlow = false
 
     // MARK: - NSApplicationDelegate
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        // Prompt for Accessibility permission if not already granted.
-        if !AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue(): true] as CFDictionary) {
-            let controller = OnboardingWindowController(
-                onOpenSettings: {
-                    if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-                        NSWorkspace.shared.open(url)
-                    }
-                    NSApp.terminate(nil)
-                },
-                onQuit: {
-                    NSApp.terminate(nil)
-                }
-            )
-            onboardingWindowController = controller
-            controller.showWindow()
-            return
+        if hasAccessibilityPermission() {
+            startMainFlow()
+        } else {
+            showOnboarding()
+            startAccessibilityCheckTimer()
         }
-
-        initModifierMenuItems()
-        keyModifierFlags = Preferences.shared.modifierFlags
-
-        let eventMask: CGEventMask =
-            eventMaskBit(.leftMouseDown)    |
-            eventMaskBit(.leftMouseDragged) |
-            eventMaskBit(.rightMouseDown)   |
-            eventMaskBit(.rightMouseDragged) |
-            eventMaskBit(.leftMouseUp)      |
-            eventMaskBit(.mouseMoved)       |
-            eventMaskBit(.rightMouseUp)
-
-        guard let tap = CGEvent.tapCreate(
-            tap: .cghidEventTap,
-            place: .headInsertEventTap,
-            options: .defaultTap,
-            eventsOfInterest: eventMask,
-            callback: eventTapCallback,
-            userInfo: Unmanaged.passUnretained(self).toOpaque()
-        ) else {
-            NSLog("Easy Move+Resize: Couldn't create event tap!")
-            exit(1)
-        }
-
-        let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
-        let moveResize = MoveResize.shared
-        moveResize.eventTap = tap
-        moveResize.runLoopSource = source
-        enableEventTap(moveResize)
     }
 
     override func awakeFromNib() {
@@ -327,6 +288,77 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     // MARK: - Event Tap Lifecycle
+
+    private func hasAccessibilityPermission() -> Bool {
+        AXIsProcessTrusted()
+    }
+
+    private func startMainFlow() {
+        guard !didStartMainFlow else { return }
+        didStartMainFlow = true
+
+        initModifierMenuItems()
+        keyModifierFlags = Preferences.shared.modifierFlags
+
+        let eventMask: CGEventMask =
+            eventMaskBit(.leftMouseDown)    |
+            eventMaskBit(.leftMouseDragged) |
+            eventMaskBit(.rightMouseDown)   |
+            eventMaskBit(.rightMouseDragged) |
+            eventMaskBit(.leftMouseUp)      |
+            eventMaskBit(.mouseMoved)       |
+            eventMaskBit(.rightMouseUp)
+
+        guard let tap = CGEvent.tapCreate(
+            tap: .cghidEventTap,
+            place: .headInsertEventTap,
+            options: .defaultTap,
+            eventsOfInterest: eventMask,
+            callback: eventTapCallback,
+            userInfo: Unmanaged.passUnretained(self).toOpaque()
+        ) else {
+            NSLog("Easy Move+Resize: Couldn't create event tap!")
+            exit(1)
+        }
+
+        let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
+        let moveResize = MoveResize.shared
+        moveResize.eventTap = tap
+        moveResize.runLoopSource = source
+        enableEventTap(moveResize)
+    }
+
+    private func showOnboarding() {
+        // let debugText = "AX trusted: \(hasAccessibilityPermission())\nBundle: \(Bundle.main.bundlePath)"
+        let controller = OnboardingWindowController(
+            onOpenSettings: {
+                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+                    NSWorkspace.shared.open(url)
+                }
+            },
+            onQuit: {
+                NSApp.terminate(nil)
+            },
+            debugText: nil
+        )
+        onboardingWindowController = controller
+        DispatchQueue.main.async {
+            controller.showWindow()
+        }
+    }
+
+    private func startAccessibilityCheckTimer() {
+        accessibilityCheckTimer?.invalidate()
+        accessibilityCheckTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
+            guard let self else { return }
+            guard self.hasAccessibilityPermission() else { return }
+            self.accessibilityCheckTimer?.invalidate()
+            self.accessibilityCheckTimer = nil
+            self.onboardingWindowController?.close()
+            self.onboardingWindowController = nil
+            self.startMainFlow()
+        }
+    }
 
     private func enableEventTap(_ moveResize: MoveResize) {
         guard let source = moveResize.runLoopSource else { return }

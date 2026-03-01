@@ -4,6 +4,8 @@
 *.iml
 out/
 
+.vscode/
+
 # OS X
 .DS_Store
 
