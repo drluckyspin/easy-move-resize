@@ -5,14 +5,17 @@ struct OnboardingView: View {
     var onQuit: () -> Void
     var debugText: String?
 
+    @Environment(\.controlActiveState) private var controlActiveState
+
     var body: some View {
         VStack(spacing: 0) {
             // App icon
-            Image(nsImage: NSApp.applicationIconImage)
+            Spacer(minLength: 16)
+            Image("AppIcon-Purple")
                 .resizable()
                 .frame(width: 80, height: 80)
-                .padding(.top, 36)
-                .padding(.bottom, 20)
+                .padding(.bottom, 16)
+            Spacer(minLength: 16)
 
             // Title
             Text("Welcome to Easy Move+Resize")
@@ -49,6 +52,7 @@ struct OnboardingView: View {
             }
             .padding(.horizontal, 32)
             .padding(.vertical, 20)
+            .frame(maxWidth: .infinity)
             .background(
                 RoundedRectangle(cornerRadius: 10)
                     .fill(.quaternary.opacity(0.5))
@@ -69,12 +73,21 @@ struct OnboardingView: View {
 
             // Buttons
             VStack(spacing: 10) {
-                Button(action: onOpenSettings) {
-                    Text("Open System Settings")
-                        .frame(maxWidth: .infinity)
+                if controlActiveState == .inactive {
+                    Button(action: onOpenSettings) {
+                        Text("Open System Settings")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                } else {
+                    Button(action: onOpenSettings) {
+                        Text("Open System Settings")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
 
                 Button(action: onQuit) {
                     Text("Quit")
@@ -83,6 +96,7 @@ struct OnboardingView: View {
                 .buttonStyle(.bordered)
                 .controlSize(.large)
             }
+            .padding(.top, 16)
             .padding(.horizontal, 36)
             .padding(.bottom, 32)
         }
